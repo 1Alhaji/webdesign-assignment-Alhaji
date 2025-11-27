@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - FC Kallon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&h=300&fit=crop') center/cover;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 3rem 2rem;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 0.8rem;
+        }
+
+        /* History Section */
+        .history-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .history-box p {
+            margin-bottom: 1rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        .history-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Mission Section */
+        .mission-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .mission-box p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .mission-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Vision Section */
+        .vision-box {
+            background: white;
+            border-left: 5px solid #e74c3c;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .vision-box p {
+            margin-bottom: 1rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        .vision-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Values Section */
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #e74c3c;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .value-card h4 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .value-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            line-height: 40px;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .history-box,
+            .mission-box,
+            .vision-box {
+                padding: 1.5rem;
+            }
+
+            .values-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">FC <span>KALLON</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>About FC Kallon</h1>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            
+            <!-- History Section -->
+            <h2 class="section-title">History</h2>
+            <div class="history-box">
+                <p>FC Kallon was established in 1995 with a vision to bring excellence and professionalism to football in Sierra Leone. What started as a small community football club has evolved into one of the most respected and competitive teams in the Sierra Leone Premier League.</p>
+                <p>Over the past three decades, the club has participated in numerous national and regional tournaments, consistently demonstrating high levels of skill, discipline, and sportsmanship. Our players have represented not only the club but also the nation on various international platforms.</p>
+                <p>Today, FC Kallon stands as a symbol of dedication, hard work, and achievement in Sierra Leone's football landscape. We continue to nurture young talent, promote local football development, and compete at the highest levels of the sport.</p>
+            </div>
+
+            <!-- Mission Section -->
+            <h2 class="section-title">Mission</h2>
+            <div class="mission-box">
+                <p>Our mission is to develop world-class football talent while promoting excellence, integrity, and social responsibility. We are committed to providing opportunities for talented athletes to advance their careers, both domestically and internationally.</p>
+                <p>FC Kallon strives to be a leading force in African football, creating an environment where players can thrive, coaches can innovate, and fans can celebrate the beautiful game. We believe in the transformative power of football to inspire communities and create positive change.</p>
+            </div>
+
+            <!-- Vision Section -->
+            <h2 class="section-title">Vision</h2>
+            <div class="vision-box">
+                <p>Our vision is to establish FC Kallon as a premier football institution recognized across Africa and beyond. We aspire to compete in continental competitions, produce internationally acclaimed players, and serve as a model for professional football management in West Africa.</p>
+                <p>We envision a future where FC Kallon is synonymous with quality football, ethical leadership, and community development. Through our academy, professional team, and various initiatives, we aim to impact thousands of lives and elevate Sierra Leone's standing in international football.</p>
+            </div>
+
+            <!-- Values Section -->
+            <h2 class="section-title">Our Values</h2>
+            <div class="values-container">
+                <div class="value-card">
+                    <h4>Excellence</h4>
+                    <p>We pursue excellence in every aspect of our operations, from player development to management, striving for continuous improvement and top-tier performance.</p>
+                </div>
+
+                <div class="value-card">
+                    <h4>Integrity</h4>
+                    <p>We operate with honesty, transparency, and fairness in all our dealings, upholding the highest ethical standards both on and off the pitch.</p>
+                </div>
+
+                <div class="value-card">
+                    <h4>Community</h4>
+                    <p>We believe in giving back to society and using football as a platform to create positive social impact and inspire the next generation of leaders.</p>
+                </div>
+
+                <div class="value-card">
+                    <h4>Passion</h4>
+                    <p>We are driven by an unwavering passion for football and commitment to our players, fans, and the sport itself, creating an environment of enthusiasm and dedication.</p>
+                </div>
+
+                <div class="value-card">
+                    <h4>Professionalism</h4>
+                    <p>We maintain the highest professional standards in all our operations, training, and management, ensuring quality and consistency in everything we do.</p>
+                </div>
+
+                <div class="value-card">
+                    <h4>Respect</h4>
+                    <p>We respect our opponents, fans, officials, and each other, fostering a culture of mutual respect and fair play in all interactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>Kallon Football Club FC</h3>
+        <p>&copy; 2024 Kallon FC. All rights reserved.</p>
+        <p>Email: info@fallenfc.com | Phone: +23277665164</p>
+        <div class="social-links">
+            <a href="#" title="WhatsApp">W</a>
+            <a href="#" title="Twitter">T</a>
+            <a href="#" title="Facebook">F</a>
+            <a href="#" title="Instagram">I</a>
+        </div>
+    </footer>
+</body>
+</html>

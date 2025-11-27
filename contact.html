@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - FC KALLON</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #e74c3c;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .info-box a {
+            color: #e74c3c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-box a:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+        /* Social Media Section */
+        .social-section {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .social-section p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .social-link:hover .social-icon {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .social-icon.whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .social-icon.facebook {
+            background: linear-gradient(135deg, #1877f2 0%, #0d5fca 100%);
+        }
+
+        .social-icon.instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-icon.tiktok {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+        }
+
+        .social-icon.twitter {
+            background: linear-gradient(135deg, #1DA1F2 0%, #0d8bd9 100%);
+        }
+
+        .social-icon.google {
+            background: linear-gradient(135deg, #DB4437 0%, #c1351d 100%);
+        }
+
+        .social-name {
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .map-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1a2e;
+            text-align: center;
+        }
+
+        .map-container {
+            background: #f0f0f0;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .footer-social {
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            line-height: 45px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .footer-social a:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                gap: 1.5rem;
+            }
+
+            .social-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">FC <span>KALLON</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <h1>Get In Touch</h1>
+        <p>We'd love to hear from you. Reach out to us through any of the following channels.</p>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-section">
+        <div class="contact-info">
+            <!-- Address Box -->
+            <div class="info-box">
+                <div class="info-icon">📍</div>
+                <h3>Address</h3>
+                <p>
+                    Kallon Football Club FC<br>
+                    National Stadium Complex<br>
+                    Brookfields, Freetown<br>
+                    Sierra Leone
+                </p>
+            </div>
+
+            <!-- Phone Box -->
+            <div class="info-box">
+                <div class="info-icon">📞</div>
+                <h3>Phone</h3>
+                <p>
+                    <a href="tel:+23277665164">+232 77 665 164</a><br>
+                    <a href="tel:+23276123456">+232 76 123 456</a>
+                </p>
+                <p style="margin-top: 1rem; font-size: 0.95rem; color: #999;">
+                    Available Mon-Fri: 9AM - 5PM
+                </p>
+            </div>
+
+            <!-- Email Box -->
+            <div class="info-box">
+                <div class="info-icon">📧</div>
+                <h3>Email</h3>
+                <p>
+                    <a href="mailto:info@fckallon.com">info@fckallon.com</a><br>
+                    <a href="mailto:contact@fckallon.com">contact@fckallon.com</a>
+                </p>
+                <p style="margin-top: 1rem; font-size: 0.95rem; color: #999;">
+                    We'll respond within 24 hours
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Links Section -->
+    <section class="social-section">
+        <h2>Connect With Us</h2>
+        <p>Follow us on social media to stay updated with the latest news, matches, and events</p>
+        
+        <div class="social-links">
+            <a href="#" class="social-link">
+                <div class="social-icon whatsapp">
+                    <span>W</span>
+                </div>
+                <span class="social-name">WhatsApp</span>
+            </a>
+
+            <a href="#" class="social-link">
+                <div class="social-icon facebook">
+                    <span>F</span>
+                </div>
+                <span class="social-name">Facebook</span>
+            </a>
+
+            <a href="#" class="social-link">
+                <div class="social-icon instagram">
+                    <span>I</span>
+                </div>
+                <span class="social-name">Instagram</span>
+            </a>
+
+            <a href="#" class="social-link">
+                <div class="social-icon tiktok">
+                    <span>T</span>
+                </div>
+                <span class="social-name">TikTok</span>
+            </a>
+
+            <a href="#" class="social-link">
+                <div class="social-icon twitter">
+                    <span>X</span>
+                </div>
+                <span class="social-name">Twitter</span>
+            </a>
+
+            <a href="#" class="social-link">
+                <div class="social-icon google">
+                    <span>G</span>
+                </div>
+                <span class="social-name">Google</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <h2>Our Location</h2>
+        <div class="map-container">
+    
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Kallon Football Club FC</h3>
+        <p>&copy; 2024 KALLON FC. All rights reserved.</p>
+        <p>Email: info@fckallon.com | Phone: +232 77 665 164</p>
+        <div class="footer-social">
+            <a href="#" title="WhatsApp">W</a>
+            <a href="#" title="Twitter">T</a>
+            <a href="#" title="Facebook">F</a>
+            <a href="#" title="Instagram">I</a>
+        </div>
+    </footer>
+</body>
+</html>
